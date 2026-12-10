@@ -134,8 +134,8 @@
   * A sequence of maps may be passed in in which case the first N maps are scanned in
     order to derive the column datatypes before the actual columns are created.
 
-  Parquet, xlsx, and xls formats require that you require the appropriate libraries
-  which are `tech.v3.libs.parquet` for parquet, `tech.v3.libs.fastexcel` for xlsx,
+  The xlsx and xls formats require the appropriate libraries,
+  which are `tech.v3.libs.fastexcel` for xlsx,
   and `tech.v3.libs.poi` for xls.
 
 
@@ -149,9 +149,9 @@
 
   - `:dataset-name` - set the name of the dataset.
   - `:file-type` - Override filetype discovery mechanism for strings or force a particular
-      parser for an input stream.  Note that parquet must have paths on disk
+      parser for an input stream.
       and cannot currently load from input stream.  Acceptible file types are:
-      #{:csv :tsv :xlsx :xls :parquet}.
+      #{:csv :tsv :xlsx :xls}.
   - `:gzipped?` - for file formats that support it, override autodetection and force
      creation of a gzipped input stream as opposed to a normal input stream.
   - `:column-allowlist` - either sequence of string column names or sequence of column

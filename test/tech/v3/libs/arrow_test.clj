@@ -5,7 +5,6 @@
             [tech.v3.dataset.impl.sparse-column :as sparse-col]
             [tech.v3.datatype.functional :as dfn]
             [tech.v3.datatype :as dtype]
-            [tech.v3.libs.parquet]
             [tech.v3.datatype.datetime :as dtype-dt]
             [tech.v3.resource :as resource]
             [clojure.test :refer [deftest is]])
@@ -253,17 +252,6 @@
            (date-data "date")))
     (is (= :packed-local-date (dtype/elemwise-datatype (date-data "date"))))))
 
-(deftest odd-parquet-crash
-  (let [test-data (ds/->dataset "test/data/part-00000-74d3eb51-bc9c-4ba5-9d13-9e0d71eea31f.c000.snappy.parquet")]
-    (try
-      (arrow/write-dataset-to-stream! test-data "test.arrow")
-      (let [arrow-ds (arrow/read-stream-dataset-copying "test.arrow")]
-        (is (= (ds/missing test-data)
-               (ds/missing arrow-ds))))
-      (finally
-        (.delete (java.io.File. "test.arrow"))))))
-
-
 (deftest failed-R-file
   (let [cp-data (arrow/read-stream-dataset-copying "test/data/part-8981.ipc_stream")
         inp-data (arrow/read-stream-dataset-inplace "test/data/part-8981.ipc_stream")]
@@ -290,8 +278,9 @@
                   "e8149e1b-aef6-4671-b1b4-3b7a21eed92a"])
            (py-uuid :id))))
   (try
-    (let [uuid-ds (ds/->dataset "test/data/uuid.parquet"
-                                {:parser-fn {"uuids" :uuid}})
+    (let [uuid-ds (ds/->dataset {"uuids" [(java.util.UUID/randomUUID)
+                                          nil
+                                          (java.util.UUID/randomUUID)]})
           _ (arrow/write-dataset-to-stream! uuid-ds "test-uuid.arrow")
           copying-ds (arrow/read-stream-dataset-copying "test-uuid.arrow")
           inplace-ds (arrow/read-stream-dataset-inplace "test-uuid.arrow")]

@@ -3,6 +3,7 @@
         cnuernber/dtype-next {:mvn/version "11.022"}
         techascent/tech.io {:mvn/version "4.34"}
         org.apache.datasketches/datasketches-java {:mvn/version "4.2.0"}}
+ :deps/prep-lib {:alias :build :fn compile :ensure "target/classes/tech/v3/TMD.class"}
  :aliases
  {:codox
   {:extra-deps {codox-theme-rdash/codox-theme-rdash {:mvn/version "0.1.2"}
@@ -50,7 +51,6 @@
                             tech.v3.dataset.print
                             tech.v3.dataset.zip
                             tech.v3.libs.poi
-                            tech.v3.libs.parquet
                             tech.v3.libs.fastexcel
                             tech.v3.libs.arrow
                             tech.v3.libs.guava.cache
@@ -119,7 +119,7 @@
   {:extra-paths ["src" "dev"]
    :exec-fn tech.v3.dataset.codegen/-main}
   :build
-  {:deps {io.github.clojure/tools.build {:git/tag "v0.9.6" :git/sha "8e78bcc"}}
+  {:deps {io.github.clojure/tools.build {:mvn/version "0.10.10"}}
    :ns-default build}
   :test
   {:extra-deps {com.cognitect/test-runner
